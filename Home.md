@@ -18,4 +18,28 @@ The problem rises even  more when the size  and complexity of such molotithic ap
 
 so the concept of microservice  came in response to solve the challenges of trying to scale both technically and organizationally large, monolithic
 applications.Therefore, a microservice is a small, loosely coupled, distributed service.
-Microservices allow you to take a large application and decompose it into easy-to manage components with  very well thought-out defined responsibilities.
+Microservices allow you to take a large application and decompose it into easy-to manage components with  well thought defined responsibilities.
+
+
+
+
+
+since in Java world to develop microservices spring boot is  a essential framework to know.we needs to to understand 
+why just spring is not enough for the task at hand.
+being a a developer we are supposed to hunt for compatible Libraries if not all the time at least initially this sucks right, 
+secondly most of the times we have to configure similar kinds of beans say DataSource/Jdbctemplate/TransactionManager/ViewResolver/DispatcherServelt -which leades a tedious process,
+plus we are higly dependent on an external server to get the application deployed, beyond this we doesnt know  which beans are autowired together no mechanims to get insights of components.
+
+
+spring boot solves all above just by adding few annotations and dependencies in project's maven or gradle build.
+In essence it works on convention over configuration(scans available Libraries in the classpath) to autowire dependencies at container(spring) startup,
+@SpringBootApplication is the annotation who does all this magic behind the scenes.
+we are supposoed to  annotate the class which is having the psvm(public static void main) we call it "Bootstrap class".
+
+As spring boot increases the  speed of development-thnks to spring starters projects and almost eliminates the need of traditional XML based configurations
+spring boot has become a one stop solution for developing microservices in Java world.
+
+
+Tip# spring-boot-autoconfigure jar  -->META-INF/spring.factories  -->contains classes in order to autoconfigure beans.
+
+

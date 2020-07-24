@@ -3,7 +3,7 @@
 
  Microservices are more than writing the code.
 
-###  core Microservices design patterns include 
+###  Core Microservices design patterns include:-
 
  * Service Granalurity-
 *  Communication protocols-
@@ -18,7 +18,7 @@
 
 we need to abstract away the physical Ip address of these services and have a single point of entry to  enforce security & other traits.
 
-### Microservice client resiliency patterns:-
+### Microservice client resiliency Patterns:-
 
    Circuit breaker Pattern
 

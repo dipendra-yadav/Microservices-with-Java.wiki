@@ -56,7 +56,7 @@ with reference to  Twleve factor apps , one of the thing that we can start doing
 
 
 
-
+> Note: As we have enabled security in this example, hence we need to define username/password in  .properties
 
 
 

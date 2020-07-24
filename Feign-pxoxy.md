@@ -31,6 +31,7 @@ public interface SomeServiceProxy {
 @Component
 @EnableFeignClients
 public class SomeComponent {
+  
   @Autowired
   SomeServiceProxy someServiceProxy;
 

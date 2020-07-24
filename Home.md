@@ -43,11 +43,7 @@ spring boot has become a one stop solution for developing microservices in Java 
 Tip# spring-boot-autoconfigure jar  -->META-INF/spring.factories  -->contains classes in order to autoconfigure beans.
 
 
-package com.deependra;
-import org.springframework.boot.SpringApplication;
-import org.springframework.boot.autoconfigure.EnableAutoConfiguration;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+
 
 @RestController
 @EnableAutoConfiguration   //enables Auto configuration

@@ -3,14 +3,13 @@ the URL is constructed  programmatically when using RestTemplate, In more scenar
 
 > step1# add the  Feign dependency in the client.
 > 
-`<dependency>` 
+`<dependency>`&nbsp;&nbsp;&nbsp;&nbsp;
 
     `<groupId>org.springframework.cloud</groupId>`
  
-    `<artifactId>spring-cloud-starter-feign</artifactId>` 
+    `<artifactId>spring-cloud-starter-feign</artifactId>`
 
-`</dependency>`    
-
+`</dependency>` 
 
 > step2# Create a  ServiceProxy interface.
 

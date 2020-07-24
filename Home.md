@@ -27,6 +27,16 @@ so no   more application development here onwards rather service developments wh
 poly-got architecture would be appreciated, and automation would be a practice from build(Jenkins) to test,from test(selenium) to deploy(dev ops) and from deploy to Infrastructure provisioning(spring cloud).
 
 
+> Microservices Advantages
+
+> New Technology & pratices Adaption,fast pace Release Cycles,Dynamic scaling. 
+
+bellow are some of the common patterns & theirs respective  implementations  in order to develop cloud -native solutions.
+
+* Centralized configuration //spring cloud-config server 
+* Dynamic scaling       //using(NetFlix Eureka Naming server)
+* API GATEWAY          //NetFlix Zuul ApiGateWay server
+* Tracing/Logs	   //Zipkin Distributed Tracing server
 
 
 

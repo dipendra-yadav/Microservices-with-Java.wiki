@@ -18,4 +18,4 @@ The problem rises even  more when the size  and complexity of such molotithic ap
 
 so the concept of microservice  came in response to solve the challenges of trying to scale both technically and organizationally large, monolithic
 applications.Therefore, a microservice is a small, loosely coupled, distributed service.
-Microservices allow you to take a large application and decompose it into easy-to manage components with  well thought defined responsibilities.
+Microservices allow you to take a large application and decompose it into easy-to manage components with  well thought-out defined responsibilities.

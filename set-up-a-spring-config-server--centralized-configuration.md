@@ -1,3 +1,21 @@
+### what is the need for Centralized configuration? and How  spring cloud-config server  solves the problem?
+spring cloud-config server -The saviour :)
+
+
+When we talk about the microservices the most important thing we would need to understand is each of these micro services has its
+own configuration,typical enterprise applications could have with more than 200 micro services, and each of these micro services will  
+have their own configuration.configuration for  database/external services/Business Logic.
+
+
+And what about multiple environments?
+There are multiple environment for each of these micro services 
+and these environement might have multiple instances of the same Microservice,hence tons of configuration to be taken care of.
+results in a tedious and error prone practice, and that's where centralized configuration comes into picture. 
+spring cloud-config server solves this problem.
+All you need to do is to put all the configuration for you  services in a git repository.
+And spring cloud-config server will take care of managing the configuration and providing it to the specific microService.
+
+
 with reference to  Twleve factor apps , one of the thing that we can start doing is set up spring cloud config server (in order to externalize configuration) and later on connect the server to a github repository or even with file based system.
 
 

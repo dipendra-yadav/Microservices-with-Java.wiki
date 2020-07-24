@@ -77,4 +77,3 @@ Tip# spring-boot-autoconfigure jar  -->META-INF/spring.factories  -->contains cl
 	`}`
 `}`
 
-figure demonstrates a spring boot application with a hello world.

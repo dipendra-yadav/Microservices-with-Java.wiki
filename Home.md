@@ -23,6 +23,10 @@ Microservices allow you to take a large application and decompose it into easy-t
 
 "so In essence Microservices are autonomous, self-contained, loosely coupled, independently deployable and contains its own presentation layer, business layer, and database layer"
 
+so no   more application development here onwards rather service developments who are first class citizens who exposes REST end points as API'S  and abstract all the realization details(internal Architecture/technologies), should be light weighted(by bye to typical web application servers and say hello to Apache Tomcat /Jetty), use dockers instead of VirtuaL machines to keep the infrastructure footprint as minimal as possible.
+poly-got architecture would be appreciated, and automation would be a practice from build(Jenkins) to test,from test(selenium) to deploy(dev ops) and from deploy to Infrastructure provisioning(spring cloud).
+
+
 
 
 

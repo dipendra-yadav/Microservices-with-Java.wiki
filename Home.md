@@ -45,18 +45,24 @@ Tip# spring-boot-autoconfigure jar  -->META-INF/spring.factories  -->contains cl
 
 
 
-@RestController
-@EnableAutoConfiguration   //enables Auto configuration
-public class Example {    //boostrap class
 
-	@RequestMapping("/")
-	String home() {
-		return "Hello World!";
-	}
+`import org.springframework.boot.SpringApplication;`
+`import org.springframework.boot.autoconfigure.EnableAutoConfiguration;`
+`import org.springframework.web.bind.annotation.RequestMapping;`
+`import org.springframework.web.bind.annotation.RestController;`
 
-	public static void main(String[] args) throws Exception {
-		SpringApplication.run(Example.class, args);
-	}
-}
+`@RestController`
 
+`@EnableAutoConfiguration`    //enabling spring boot autoconfiguration
 
+`public class Example {` //bootstrap class
+
+	`@RequestMapping("/")`
+	`String home() {`
+		`return "Hello World!";`
+	`}`
+
+	`public static void main(String[] args) throws Exception {`
+		`SpringApplication.run(Example.class, args);`
+	`}`
+`}`

@@ -66,3 +66,4 @@ Tip# spring-boot-autoconfigure jar  -->META-INF/spring.factories  -->contains cl
 		`SpringApplication.run(Example.class, args);`
 	`}`
 `}`
+Figure demonstrates a spring boot application with a hello world.

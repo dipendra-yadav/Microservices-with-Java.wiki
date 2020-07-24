@@ -32,3 +32,24 @@ public class EurekaServerApplication {
 	}
 }
 ```
+
+***
+**/src/main/java/Application.java(client application)**
+```java
+package com.deependra
+
+@SpringBootApplication
+@EnableEurekaClient
+public class Application implements CommandLineRunner{
+	private static final Logger logger = LoggerFactory.getLogger(Application.class);
+	
+	public static void main(String[] args) {
+		SpringApplication.run(Application.class, args);
+	}
+
+	@Override
+	public void run(String... strings) throws Exception {
+	
+	}
+}
+```

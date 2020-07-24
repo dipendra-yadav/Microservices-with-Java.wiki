@@ -21,6 +21,9 @@ applications.Therefore, a microservice is a small, loosely coupled, distributed 
 Microservices allow you to take a large application and decompose it into easy-to manage components with  well thought defined responsibilities.
 
 
+"so In essence Microservices are autonomous, self-contained, loosely coupled, independently deployable and contains its own presentation layer, business layer, and database layer"
+
+
 
 
 

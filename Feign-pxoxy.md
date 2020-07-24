@@ -23,8 +23,44 @@ the URL is constructed  programmatically when using RestTemplate, In more scenar
 
 `@RequestMapping(value = "/get", method = RequestMethod.GET)`
 
-`Fare getFare(@RequestParam(........);`
+`SomeRecord getRecord(@RequestParam(........);`
 
 
+
+`}`
+
+
+
+
+***
+
+
+`@Component`
+
+`@EnableFeignClients`
+
+`public class SomeComponent {`
+
+
+`@Autowired`
+
+`SomeServiceProxy someServiceProxy;`
+
+`public long <<some-functionality>(SomeRecord record) {`
+
+
+`try{`
+
+`somedata = someServiceProxy.getFare(record.getdata(), record.getdata());	`
+	
+`}`
+
+`catch(Exception e){`
+
+`logger.error("SERVICE IS NOT AVAILABLE");`
+
+`}`
+
+`}`
 
 `}`

@@ -3,63 +3,43 @@ the URL is constructed  programmatically when using RestTemplate, In more scenar
 
 > step1# add the  Feign dependency in the client.
 > 
-`<dependency>`&nbsp;&nbsp;&nbsp;&nbsp;
-
-    `<groupId>org.springframework.cloud</groupId>`
- 
-    `<artifactId>spring-cloud-starter-feign</artifactId>`
-
-`</dependency>` 
+````java
+<dependency>
+  <groupId>org.springframework.cloud</groupId>
+  <artifactId>spring-cloud-starter-feign</artifactId>
+</dependency>
+````
 
 > step2# Create a  ServiceProxy interface.
 
-`@FeignClient(name = "some-proxy", url = "http://localhost:8081/<<some-service>>")`
+/**src/main/java/SomeServiceProxy.java**
 
-`public interface SomeServiceProxy {`
+```java
+@FeignClient(name = "some-proxy", url = "http://localhost:8080/<<some-service>>")
+public interface SomeServiceProxy {
 
-
-`//protype the end point`
-
-`@RequestMapping(value = "/get", method = RequestMethod.GET)`
-
-`SomeRecord getRecord(@RequestParam(........);`
-
-
-
-`}`
-
-
-
+     //prototype the resource end point
+     @RequestMapping(value = "/get", method = RequestMethod.GET)
+     SomeRecord getRecord(@RequestParam(........) );
+}
+```
 
 ***
+/**src/main/java/SomeComponent.java**
+```java
 
+@Component
+@EnableFeignClients
+public class SomeComponent {
+  @Autowired
+  SomeServiceProxy someServiceProxy;
 
-`@Component`
-
-`@EnableFeignClients`
-
-`public class SomeComponent {`
-
-
-`@Autowired`
-
-`SomeServiceProxy someServiceProxy;`
-
-`public long <<some-functionality>(SomeRecord record) {`
-
-
-`try{`
-
-`somedata = someServiceProxy.getFare(record.getdata(), record.getdata());	`
-	
-`}`
-
-`catch(Exception e){`
-
-`logger.error("SERVICE IS NOT AVAILABLE");`
-
-`}`
-
-`}`
-
-`}`
+  public long <<some-functionality>(SomeRecord record) {
+  try{
+      somedata = someServiceProxy.getRecord(record.getdata(), record.getdata());	`
+  }catch(Exception e){
+   logger.error("SERVICE IS NOT AVAILABLE");`
+  }
+ }
+}
+````

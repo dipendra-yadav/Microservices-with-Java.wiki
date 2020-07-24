@@ -7,13 +7,13 @@ as single application artifact(JAR/WAR) and deployed to an application server.
 
 
 when multiple development teams working on the application,each team have their application(part) they are working on, 
-some might be working on UI team, some might be working on dataware house team,few can be working on integration,
-This makes the monotlithic applications force  multiple development teams to  sync their delivery because their code needs to be 
+some might be working on UI team, some might be working on data-ware house team,few can be working on integration,
+This makes the monolithic applications force  multiple development teams to  sync their delivery because their code needs to be 
 build/test/deployed as a entire unit.
 
 
-The problem rises even  more when the size  and complexity of such molotithic applications grow vs the communications & cordination costs of teams.
-(we know how communication happens right :))as  not everthing  scales up accordingly hence  a small change of code leades to  build/test/deploy the entire application.
+The problem rises even  more when the size  and complexity of such monolithic applications grow vs the communications & coordination costs of teams.
+(we know how communication happens right :))as  not everything  scales up accordingly hence  a small change of code leades to  build/test/deploy the entire application.
 
 
 so the concept of microservice  came in response to solve the challenges of trying to scale both technically and organizationally large, monolithic
@@ -27,63 +27,57 @@ so no   more application development here onwards rather service developments wh
 poly-got architecture would be appreciated, and automation would be a practice from build(Jenkins) to test,from test(selenium) to deploy(dev ops) and from deploy to Infrastructure provisioning(spring cloud).
 
 
-> Microservices Advantages
+**Microservices Advantages**
 
-> New Technology & pratices Adaption,fast pace Release Cycles,Dynamic scaling. 
+
+New Technology & practices Adaption,fast pace Release Cycles,Dynamic scaling. 
 
 bellow are some of the common patterns & theirs respective  implementations  in order to develop cloud -native solutions.
 
-* Centralized configuration //spring cloud-config server 
-* Dynamic scaling       //using(NetFlix Eureka Naming server)
-* API GATEWAY          //NetFlix Zuul ApiGateWay server
-* Tracing/Logs	   //Zipkin Distributed Tracing server
+* Centralized configuration  //spring cloud-config server 
+* Dynamic scaling            //using(NetFlix Eureka Naming server)
+* Api Gateway                //NetFlix Zuul ApiGateWay server
+* Tracing/Logs	             //Zipkin Distributed Tracing server
 
 
 
 
-since in Java world to develop microservices spring boot is  a essential framework to know.we needs to to understand 
+since in Java world to develop microservices spring boot is  a essential framework to know,we needs to to understand 
 why just spring is not enough for the task at hand.
-being a a developer we are supposed to hunt for compatible Libraries if not all the time at least initially this sucks right, 
-secondly most of the times we have to configure similar kinds of beans say DataSource/Jdbctemplate/TransactionManager/ViewResolver/DispatcherServelt -which leades a tedious process,
-plus we are higly dependent on an external server to get the application deployed, beyond this we doesnt know  which beans are autowired together no mechanims to get insights of components.
+being as a developer we are supposed to hunt for compatible Libraries if not all the time at least initially & this sucks right, 
+secondly most of the times we have to configure similar kinds of beans say DataSource/Jdbctemplate/TransactionManager/ViewResolver/DispatcherServlet -which leades to a tedious process,
+plus we are highly dependent on an external server to get the application deployed, beyond this we doesnt know  which beans are autowired together no mechanisms to get insights of components.
 
 
 spring boot solves all above just by adding few annotations and dependencies in project's maven or gradle build.
 In essence it works on convention over configuration(scans available Libraries in the classpath) to autowire dependencies at container(spring) startup,
 @SpringBootApplication is the annotation who does all this magic behind the scenes.
-we are supposoed to  annotate the class which is having the psvm(public static void main) we call it "Bootstrap class".
+we are supposed to  annotate the class which is having the psvm(public static void main) we call it "Bootstrap class".
 
-As spring boot increases the  speed of development-thnks to spring starters projects and almost eliminates the need of traditional XML based configurations
-spring boot has become a one stop solution for developing microservices in Java world.
+As spring boot increases the  speed of development-thnks to spring starters projects and almost eliminates the need of traditional XML based configurations spring boot has become a one stop solution for developing microservices in Java world.
 
 
 Tip# spring-boot-autoconfigure jar  -->META-INF/spring.factories  -->contains classes in order to autoconfigure beans.
 
 
+**/src/main/java/Example.java**
+```java
 
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.EnableAutoConfiguration;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 
+@RestController
+@EnableAutoConfiguration    //enabling spring boot autoconfiguration
+public class Example {      //bootstrap class
 
-`import org.springframework.boot.SpringApplication;`
-
-`import org.springframework.boot.autoconfigure.EnableAutoConfiguration;`
-
-`import org.springframework.web.bind.annotation.RequestMapping;`
-
-`import org.springframework.web.bind.annotation.RestController;`
-
-`@RestController`
-
-`@EnableAutoConfiguration`    //enabling spring boot autoconfiguration
-
-`public class Example {` //bootstrap class
-
-	`@RequestMapping("/")`
-	`String home() {`
-		`return "Hello World!";`
-	`}`
-
-	`public static void main(String[] args) throws Exception {`
-		`SpringApplication.run(Example.class, args);`
-	`}`
-`}`
-
+	@RequestMapping("/")
+	String home() {
+		return "Hello World!";
+	}
+        public static void main(String[] args) throws Exception {
+	   SpringApplication.run(Example.class, args);
+	}
+}
+```

@@ -63,4 +63,16 @@ public class ApplicationZuulServer {
 }
 ```
 
+Now Zuul will automatically use Eureka to look up services by their service IDs and then use
+Netflix Ribbon to do client-side load balancing of requests from within Zuul.
+
+here Zuul (the reverse proxy server) takes a microservice call from a client and forwards it onto the downstream service. 
+For the  Zuul server  to communicate with the downstream clients, Zuul has to know how to map the incoming call to a downstream route. 
+
+
+
+
+//Note:http://localhost:8761/routes //shows all the mappings to services
+
+
 

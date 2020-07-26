@@ -77,7 +77,7 @@ public class BookingComponent {
 	
 
 	@Autowired
-	FareServiceProxy fareServiceProxy;
+	FareServiceProxy fareServiceProxy; //abstracts service 2 service calls.
 
 	
 	public long book(BookingRecord record) {

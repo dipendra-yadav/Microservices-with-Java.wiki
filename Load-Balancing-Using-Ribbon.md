@@ -64,6 +64,8 @@ public interface FareServiceProxy {
 	@RequestMapping(value = "/get", method = RequestMethod.GET)
 	Fare getFare(@RequestParam(value = "flightNumber") String flightNumber, @RequestParam(value = "flightDate") String flightDate);
 
+}
+
 ```
 
 ***

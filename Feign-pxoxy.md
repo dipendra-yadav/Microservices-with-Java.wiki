@@ -1,8 +1,9 @@
 the URL is constructed  programmatically when using RestTemplate, In more scenarious we will have to get to the details of HTTP API'S provided by RestTemplate  or even to dig into that at much lower level. Netflix Feign abstracts REST  calls.
 
 
-> step1# add the  Feign dependency in the client.
+> **step1# add the  Feign dependency in the client.**
 > 
+**/pom.xml**
 ````java
 <dependency>
   <groupId>org.springframework.cloud</groupId>
@@ -10,7 +11,7 @@ the URL is constructed  programmatically when using RestTemplate, In more scenar
 </dependency>
 ````
 
-> step2# Create a  ServiceProxy interface.
+> **step2# Create a  ServiceProxy interface.**
 
 /**src/main/java/SomeServiceProxy.java**
 
@@ -24,7 +25,10 @@ public interface SomeServiceProxy {
 }
 ```
 
-***
+> **step3# Inject ProxyInterface to the component**
+
+
+
 /**src/main/java/SomeComponent.java**
 ```java
 

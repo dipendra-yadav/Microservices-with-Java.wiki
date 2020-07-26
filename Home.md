@@ -1,7 +1,7 @@
-Lets discuss what is a Microservice first? and what is this new fuss about Microservices.
+Lets discuss what is a Microservice ? and what is this new fuss about Microservices.
 
-Monothilic application vs Microservice
---------------------------------------
+**Monothilic application vs Microservice**
+
 In a monolithic architecture, an application is delivered as a single deployable artifact. All the(user interface), business,and database access logic are packaged together into a 
 as single application artifact(JAR/WAR) and deployed to an application server.
 
@@ -61,8 +61,10 @@ Tip# spring-boot-autoconfigure jar  -->META-INF/spring.factories  -->contains cl
 
 
 **/src/main/java/Example.java**
+
 ```java
 
+package com.deependra;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.EnableAutoConfiguration;
 import org.springframework.web.bind.annotation.RequestMapping;

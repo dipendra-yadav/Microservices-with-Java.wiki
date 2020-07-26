@@ -35,7 +35,6 @@ public class BookingComponent {
 
 /**src/main/resources/bootstrap.properties**
 
-
 ```java
 fares-proxy.ribbon.listOfServers=http://localhost:8081, http://localhost:8082
 ```
@@ -67,11 +66,7 @@ public interface FareServiceProxy {
 }
 
 ```
-
-***
-
-
-/src/main/java/BookingComponent.java
+**/src/main/java/BookingComponent.java**
 
 
 ```java

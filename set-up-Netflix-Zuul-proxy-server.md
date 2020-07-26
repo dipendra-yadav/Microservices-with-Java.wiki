@@ -14,27 +14,28 @@ so the solution to the above problem is a standalone service(sits independently)
 
 
  Spring Cloud integrates with the Netflix open source project Zuul. Zuul offers a number of capabilities, including
- routing capabilities- can make route mapping extremely fine-grained.
- filter capabilities - using these filters we can enforce PEP(Policy Enforcement Points).
+
+ * routing capabilities- can make route mapping extremely fine-grained.
+
+*  filter capabilities - using these filters we can enforce PEP(Policy Enforcement Points).
 
 
 
 
 
 
- without service-Gateway How you were calling services?
+ Without service-Gateway How you were calling services?
 
 *  directly calling  the individual services through a web client.
 
 *  calling them programmatically via a service discovery engine(Eureka).
 
   In the absence of gateway  there is no way to skip writing  cross-cutting concerns inside service itself.
-
   because A service gateway acts as an intermediary between the service client and a service being invoked.
-  hence a servive gateway takes  care of all the inbound traffic to microservices,your service clients never directly call the URL of an individual service,
-  but instead place all calls to the service gateway.
-  servive gateway will be a correct place to set up Authentication and Authorization & Metrics Collection(number of times a service is invoked & service response time) 
-  & Logging.
+  hence a service gateway takes  care of all the inbound traffic to microservices,your service clients never directly call the URL of an individual 
+  service,but instead place all calls to the service gateway.
+  service gateway will be a correct place to set up Authentication and Authorization & Metrics Collection(number of times a service is invoked & service 
+  response time) & Logging.
 
 
 ***

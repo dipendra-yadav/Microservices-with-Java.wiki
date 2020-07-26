@@ -103,11 +103,33 @@ Netflix Ribbon to do client-side load balancing of requests from within Zuul.
 
 here Zuul (the reverse proxy server) takes a microservice call from a client and forwards it onto the downstream service. 
 For the  Zuul server  to communicate with the downstream clients, Zuul has to know how to map the incoming call to a downstream route. 
+This mapping can be done in two ways mainly.
 
+**Manual mapping of routes using service discovery**
+```java
+zuul:
+ignored-services: '*'
+prefix: /api
+routes:
+aservice: /aservice/**
+bservice: /bservice/**
+```
 
+**Manual mapping of routes using static URLs**
+```java
+zuul:
+routes:
+somestatic:
+path: /someservice/**
+url:
+http://someservice-static:8081
 
+```
 
-Note: http://localhost:8761/routes    //shows all the mappings to services
+```java
+http://localhost:<<gate-wayport>>/routes                //shows all the mappings to services
 
+http://localhost:<<gate-wayport>>/refresh  //to  reload routing rules if at all changed in repository.
+```
 
 

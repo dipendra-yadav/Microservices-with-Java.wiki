@@ -72,7 +72,7 @@ For the  Zuul server  to communicate with the downstream clients, Zuul has to kn
 
 
 
-//Note:http://localhost:8761/routes //shows all the mappings to services
+Note: http://localhost:8761/routes    //shows all the mappings to services
 
 
 

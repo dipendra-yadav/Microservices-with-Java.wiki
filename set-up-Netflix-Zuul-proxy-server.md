@@ -1,12 +1,46 @@
-Spring Cloud integrates with the Netflix open source project Zuul.
-Zuul offers a number of capabilities, including
+In a distributed architecture/microservices  environment, how to deal with cross cutting concerns? like logging/security etc.
+we need to ensure that these  key behaviors such as security/logging/and tracking of users across multiple service calls should happend uniformly. 
+now  in order to implement this functionality,and consistently enforced across all of your services one solution is to build your own solutions in each service by each team using common libraries & frameworks but still the challenges would be
+ 
+* "developers are busy in delivering functionality", so take care of these cross cutting concerns is kind of pushing the responsibilities.
 
-routing capabilities-
-can make route mapping extremely fine-grained.
+* secondly it's challenging  -it could be even more challenging when it comes to security to configure in each individual service.
 
-filter  capabilities-
-using these filters we can enforce PEP(Policy Enforcement Points).
+* third - we are creating  hard dependencies across all our services.  think about this-the more capabilities you build into a common framework & share across all your services, the more difficult it is to change or add behavior in your common code without having to recompile and redeploy all your services.not a big deal in case of small set of micro-services but what in case of 50 or even more & a sudden change/upgrade of core capabilities built into a shared library becomes a months-long migration process.
 
+so the solution to the above problem is a standalone service(sits independently) who abstracts all above cross-cutting concerns and acts as a filter & router.
+ we can call this a "service Gateway",service clients no longer directly call the service,Instead all calls are routed through the service gateway,which acts as a 
+ single Policy Enforcement Point (PEP), and are then routed to a final destination.
+
+
+ Spring Cloud integrates with the Netflix open source project Zuul. Zuul offers a number of capabilities, including
+ routing capabilities- can make route mapping extremely fine-grained.
+ filter capabilities - using these filters we can enforce PEP(Policy Enforcement Points).
+
+
+
+
+
+
+ without service-Gateway How you were calling services?
+
+*  directly calling  the individual services through a web client.
+
+*  calling them programmatically via a service discovery engine(Eureka).
+
+  In the absence of gateway  there is no way to skip writing  cross-cutting concerns inside service itself.
+
+  because A service gateway acts as an intermediary between the service client and a service being invoked.
+  hence a servive gateway takes  care of all the inbound traffic to microservices,your service clients never directly call the URL of an individual service,
+  but instead place all calls to the service gateway.
+  servive gateway will be a correct place to set up Authentication and Authorization & Metrics Collection(number of times a service is invoked & service response time) 
+  & Logging.
+
+
+***
+
+
+Let's set up a proxy server
 
 step1#set up a Zuul project using STS(spring Tool suite)/spring Initializer.
 

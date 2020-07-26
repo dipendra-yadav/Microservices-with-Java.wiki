@@ -36,12 +36,12 @@ New Technology & practices Adaption,fast pace Release Cycles,Dynamic scaling.
 
 
 **Bellow are some of the common patterns & theirs respective  implementations  in order to develop cloud -native solutions.**
-
+```java
 * Centralized configuration  //spring cloud-config server 
 * Dynamic scaling            //using(NetFlix Eureka Naming server)
 * Api Gateway                //NetFlix Zuul ApiGateWay server
 * Tracing/Logs	             //Zipkin Distributed Tracing server
-
+```
 
 
 

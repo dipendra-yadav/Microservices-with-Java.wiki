@@ -2,7 +2,7 @@ Lets discuss what is a Microservice ? and what is this new fuss about Microservi
 
 **Monothilic application vs Microservice**
 
-In a monolithic architecture, an application is delivered as a single deployable artifact. All the(user interface), business,and database access logic are packaged together into a 
+In a monolithic architecture, an application is delivered as a single deployable artifact. All the(user interface), business,and database access logic are packaged together into 
 a single application artifact(JAR/WAR) and deployed to an application server.
 
 

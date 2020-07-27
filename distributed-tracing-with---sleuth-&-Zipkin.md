@@ -59,6 +59,18 @@ To make  debugging possible in a  distributed environment, we needs to Look at
      > SET RABBIT_URI=amqp://localhost   
      > java -jar zipkin.jar
 
+
+
+
+
+
+
+
+
+
+
+
+
 > **step6# connect microservices to RabbitMQ**
 
 

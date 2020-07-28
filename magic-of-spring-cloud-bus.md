@@ -1,0 +1,1 @@
+all the microservices instances  will be  registered on spring cloud bus as we know is.

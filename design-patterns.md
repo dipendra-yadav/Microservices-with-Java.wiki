@@ -20,20 +20,31 @@ we need to abstract away the physical Ip address of these services and have a si
 
 ### Microservice client resiliency Patterns:-
 
-   Circuit breaker Pattern
+
+
+  > Client-side Load  balancing:-
+
+client look up for all(each) of a service’s instances from a service discovery agent (like Netflix Eureka) and then caches the physical location of service instances.
+Whenever a service consumer  calls that service instance, the client-side load balancer will return a location from the pool of service locations it’s maintaining.
+Because the client-side load balancer sits between the service &the service consumer, the load balancer can detect if a service instance is throwing errors or behaving poorly. 
+If the client-side load balancer detects a problem, it can remove that service instance from the pool of available service locations and prevent any future service calls from hitting 
+that service instance. This is exactly the behavior that Netflix’s Ribbon libraries provide out of the box with no extra configuration. 
+
+
+  >  Circuit breaker Pattern:-
 
    How do you prevent a client from continuing to call a service that’s failing or suffering performance problems?You want failing microservice calls to fail fast so that the calling client can quickly respond and take an appropriate action.
 
 
 
-   Fallback Pattern
+  >  Fallback Pattern:-
 
    When a service call fails, how do you provide a “plug-in” mechanism that will allow the service client to try to carry out its work through 
    alter native means other than the microservice being called?
 
 
 
-Bulkheads   Pattern
+> Bulkhead   Pattern:-
 
 assign each resource request to a  different Pool.
 

@@ -93,7 +93,7 @@ Fare getFare(@RequestParam(value="flightNumber") String flightNumber, @RequestPa
 	
 	
 Fare  getFareFallBack(@RequestParam(value="flightNumber") String flightNumber, @RequestParam(value="flightDate") String flightDate){
-	return new Fare("BF101","22-JAN-16","101");
+	return new Fare("BF101","31-JAN-20","101");
 }
 
 

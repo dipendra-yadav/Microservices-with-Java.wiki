@@ -33,6 +33,10 @@ we need to abstract away the physical Ip address of these services and have a si
 
 
 
+Bulkheads   Pattern
+
+assign each resource request to a  different Pool.
+
 
 ### Microservice security Patterns:-
 

@@ -48,7 +48,7 @@ To make  debugging possible in a  distributed environment, we needs to Look at
        all the service sput all the Logs in a queue.
 
 
-> **step4#  dowmload Zipkin Distributed Tracing Server**
+> **step4#  download Zipkin Distributed Tracing Server**
 
 
         we will connect Zipking to a In-memory database //Ideally we should connect to a(Real) database supported backend such as Apache Cassandra or Elasticsearch.
@@ -60,6 +60,7 @@ To make  debugging possible in a  distributed environment, we needs to Look at
      > java -jar zipkin.jar
 
 
+   ![](images/Zipkin-server-start.PNG)
 
 
 

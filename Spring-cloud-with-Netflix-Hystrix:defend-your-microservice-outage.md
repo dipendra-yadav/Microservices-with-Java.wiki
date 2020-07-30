@@ -98,4 +98,25 @@ Fare  getFareFallBack(@RequestParam(value="flightNumber") String flightNumber, @
 
 ```
 
+ **> step5# implement Bulk head**
 
+```java
+
+	
+	@HystrixCommand(commandProperties = {@HystrixProperty(name = "execution.isolation.thread.timeoutInMilliseconds", value = "12000") }, 
+			fallbackMethod = "getFareFallBack", 
+			threadPoolKey = "fareThreadPool", 
+			threadPoolProperties = {
+					@HystrixProperty(name = "coreSize", value = "30"),
+					@HystrixProperty(name = "maxQueueSize", value = "10") })
+	@RequestMapping("/get")
+	Fare getFare(@RequestParam(value = "flightNumber") String flightNumber,
+			@RequestParam(value = "flightDate") String flightDate) {
+		return faresComponent.getFare(flightNumber, flightDate);
+	}
+
+	Fare getFareFallBack(@RequestParam(value = "flightNumber") String flightNumber,
+			@RequestParam(value = "flightDate") String flightDate) {
+		return new Fare("BF101", "22-JAN-20", "101");
+	}
+```

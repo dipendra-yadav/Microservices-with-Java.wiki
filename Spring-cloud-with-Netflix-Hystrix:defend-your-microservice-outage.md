@@ -69,6 +69,7 @@ into their own thread pools and configure the behavior of the thread pools to be
 
 
 > **step3# customize the behaviour of circuit -breaker- customizing Time Out**
+
 **/src/main/java/FareController.java**
 ```java
 
@@ -103,7 +104,7 @@ Fare  getFareFallBack(@RequestParam(value="flightNumber") String flightNumber, @
 
 >  **step5# implement Bulk head**
 
-**/src/main/java/FarController.java**
+**/src/main/java/FareController.java**
 ```java
 
 	
@@ -113,6 +114,37 @@ Fare  getFareFallBack(@RequestParam(value="flightNumber") String flightNumber, @
 			threadPoolProperties = {
 					@HystrixProperty(name = "coreSize", value = "30"),
 					@HystrixProperty(name = "maxQueueSize", value = "10") })
+	@RequestMapping("/get")
+	Fare getFare(@RequestParam(value = "flightNumber") String flightNumber,
+			@RequestParam(value = "flightDate") String flightDate) {
+		return faresComponent.getFare(flightNumber, flightDate);
+	}
+
+	Fare getFareFallBack(@RequestParam(value = "flightNumber") String flightNumber,
+			@RequestParam(value = "flightDate") String flightDate) {
+		return new Fare("BF101", "22-JAN-20", "101");
+	}
+```
+
+
+
+> **step6# fine tune hystrix behaviour**
+
+**/src/main/java/FareController.java**
+```java
+        // Hystrix-circuit behaviour fine-tuned
+	// Hystrix-Thread Pool  fine-tuned
+	@HystrixCommand(commandProperties = {
+			@HystrixProperty(name = "execution.isolation.thread.timeoutInMilliseconds", value = "12000") ,
+			@HystrixProperty(name = "circuitBreaker.requestVolumeThreshold", value = "10") ,
+			@HystrixProperty(name = "circuitBreaker.errorThresholdPercentage", value = "75") ,
+			@HystrixProperty(name=  "circuitBreaker.sleepWindowInMilliseconds",value="7000"),
+			@HystrixProperty(name=  "metrics.rollingStats.timeInMilliseconds",value="15000"),
+			@HystrixProperty(name=  "metrics.rollingStats.numBuckets",value="5")}, 
+			fallbackMethod = "getFareFallBack", 
+			threadPoolKey = "fareThreadPool", 
+			threadPoolProperties = {@HystrixProperty(name = "coreSize", value = "30"),
+					                @HystrixProperty(name = "maxQueueSize", value = "10") })
 	@RequestMapping("/get")
 	Fare getFare(@RequestParam(value = "flightNumber") String flightNumber,
 			@RequestParam(value = "flightDate") String flightDate) {

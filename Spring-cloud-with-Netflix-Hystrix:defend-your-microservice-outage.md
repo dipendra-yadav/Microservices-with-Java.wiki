@@ -61,10 +61,8 @@ Fare getFare(@RequestParam(value="flightNumber") String flightNumber, @RequestPa
 
 
 
-Note:This can introduce problems in your application. Later in the chapter when we talk about implementing the
-bulkhead pattern, we’ll show you how to segregate these remote service calls
-into their own thread pools and configure the behavior of the thread pools to
-be independent of one another.
+Note:This can introduce problems in your application,while implementing the bulkhead pattern, we will see how to segregate these remote service calls
+into their own thread pools and configure the behavior of the thread pools to be independent of one another.
 
 
 > **step3# customize the behaviour of circuit -breaker- customizing Time Out**

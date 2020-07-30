@@ -51,7 +51,7 @@ matter if the remote resource call is a database call or a REST-based service ca
 When the Spring framework sees the @HystrixCommand, it will dynamically generate a proxy that will wrapper the method and manage all calls to that method through a thread pool of threads specifically set aside to handle remote calls.
 
 
-**src/main/java/FareController.java**
+**/src/main/java/FareController.java**
 
 ```java
 @HystrixCommand   //Hystrix call out if call takes more than 1 sec.
@@ -69,7 +69,7 @@ into their own thread pools and configure the behavior of the thread pools to be
 
 
 > **step3# customize the behaviour of circuit -breaker- customizing Time Out**
-**src/main/java/FareController.java**
+**/src/main/java/FareController.java**
 ```java
 
 //Hystrix will wait for 12 seconds before failing
@@ -83,7 +83,7 @@ Fare getFare(@RequestParam(value="flightNumber") String flightNumber, @RequestPa
 
 > **step4# fallback  processing**
 
-**src/main/java/FareController.java**
+**/src/main/java/FareController.java**
 ```java
 @HystrixCommand(commandProperties = {@HystrixProperty(name="execution.isolation.thread.timeoutInMilliseconds",value="12000")}
 ,fallbackMethod = "getFareFallBack")
@@ -103,7 +103,7 @@ Fare  getFareFallBack(@RequestParam(value="flightNumber") String flightNumber, @
 
 >  **step5# implement Bulk head**
 
-**src/main/java/FarController.java**
+**/src/main/java/FarController.java**
 ```java
 
 	

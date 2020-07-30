@@ -1,4 +1,5 @@
 we can defend our distributed application  using Netflix's Hystrix as one of the  circuit breaker pattern implementation.
+Though client resiliency we fix through client-side Load Balancer but only by not calling the service  through LoadBalancer(Ribbon), what If the service get's slow down or performing poorly -the  service client May wish to take an alternative root(Fallback).
 
 > **step1# add Hystrix Libraries to  build**
 
@@ -37,8 +38,8 @@ public class Application implements CommandLineRunner {
 
 
 
-we can  wrap the inter-service calls using Hystrix.
-we can we can  wrap the databse calls using Hystrix.
+we can  wrap the inter-service calls using Hystrix & 
+we can  wrap the database calls using Hystrix.
 
 
 
